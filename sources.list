@@ -1,0 +1,14 @@
+# Drop this file in /etc/apt/sources.list.d/
+
+deb [trusted=yes] http://ark-repos.wal-mart.com/ark/apt/published/ubuntu/22.04/direct/soe/noenv/backports/ jammy-backports main
+deb [trusted=yes] http://ark-repos.wal-mart.com/ark/apt/published/ubuntu/22.04/direct/soe/noenv/os/ jammy main
+deb [trusted=yes] http://ark-repos.wal-mart.com/ark/apt/published/ubuntu/22.04/direct/soe/noenv/proposed/ jammy-proposed main
+deb [trusted=yes] http://ark-repos.wal-mart.com/ark/apt/published/ubuntu/22.04/direct/soe/noenv/security/ jammy-security main
+deb [trusted=yes] http://ark-repos.wal-mart.com/ark/apt/published/ubuntu/22.04/direct/soe/noenv/updates/ jammy-updates main
+
+# Third Party
+deb [trusted=yes] http://ark-repos.wal-mart.com/ark/apt/published/ubuntu/22.04/direct/soe/noenv/third-party/ jammy main
+deb [trusted=yes] http://ark-repos.wal-mart.com/ark/apt/published/ubuntu/22.04/direct/soe/noenv/puppetlabs/ jammy puppet7
+
+# Walmart-Apps
+deb [trusted=yes] http://ark-repos.wal-mart.com/ark/apt/published/ubuntu/22.04/direct/soe/noenv/wm-apps/ jammy main

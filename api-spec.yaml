@@ -1,0 +1,290 @@
+openapi: 3.0.1
+info:
+  x-audience: component-internal
+  x-api-id: 2f04f877-a744-4342-add2-cc2ab29606dc
+  version: 1.0.0
+  title: Marketing API
+  description: The API for Marketing Information.
+  contact:
+    name: CAM-COREDEV
+    url: https://confluence.walmart.com
+    email: CAMDP-CoreDev@email.wal-mart.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+paths:
+  /v1/notifications_spot/{user}:
+    get:
+      produces:
+        - application/json
+      parameters:
+        - in: path
+          name: user
+          schema:
+            type: string
+          required: true
+          example: 'Jerson.Campos@walmart.com'
+        - in: header
+          name: WM_SEC.AUTH_TOKEN
+          schema:
+            type: string
+          required: true
+          example: 'some-value-changed-in-hooks'
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/components/schemas/GET_NotiSpot_Response'
+  /v1/notifications_spot:
+    post:
+      produces:
+        - application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/POST_NotiSpot_Body'
+      parameters:
+        - in: header
+          name: WM_SEC.AUTH_TOKEN
+          schema:
+            type: string
+          required: true
+          example: 'some-value-changed-in-hooks'
+      responses:
+        '201':
+          description: Created
+          schema:
+            $ref: '#/components/schemas/POST_PUT_NotiSpot_Response'
+    put:
+      produces:
+        - application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PUT_NotiSpot_Body'
+      parameters:
+        - in: header
+          name: WM_SEC.AUTH_TOKEN
+          schema:
+            type: string
+          required: true
+          example: 'some-value-changed-in-hooks'
+      responses:
+        '201':
+          description: Created
+          schema:
+            $ref: '#/components/schemas/POST_PUT_NotiSpot_Response'
+  /v1/apps:
+    post:
+      produces:
+        - application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/POST_Apps_Body'
+      parameters:
+        - in: header
+          name: WM_SEC.AUTH_TOKEN
+          schema:
+            type: string
+          required: true
+          example: 'some-value-changed-in-hooks'
+      responses:
+        '201':
+          description: Created
+          schema:
+            $ref: '#/components/schemas/POST_Apps_Response'
+  /v1/notification_specs:
+    put:
+      produces:
+        - application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PUT_NotiSpec_Body'
+      parameters:
+        - in: header
+          name: x-api-key-app
+          schema:
+            type: string
+          required: true
+          example: '4917fd71-8394-43c9-a0be-5345088cb901'
+        - in: header
+          name: WM_SEC.AUTH_TOKEN
+          schema:
+            type: string
+          required: true
+          example: 'some-value-changed-in-hooks'
+      responses:
+        '201':
+          description: Created
+          schema:
+            $ref: '#/components/schemas/PUT_NotiSpec_Response'
+  /v1/emails:
+    post:
+      produces:
+        - application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/POST_Emails_Body'
+      parameters:
+        - in: header
+          name: WM_SEC.AUTH_TOKEN
+          schema:
+            type: string
+          required: true
+          example: 'some-value-changed-in-hooks'
+      responses:
+        '200':
+          description: Accepted
+          schema:
+            $ref: '#/components/schemas/POST_Emails_Notifications_Response'
+  /v1/notifications/{spec}:
+    post:
+      produces:
+        - application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/POST_Notifications_Body'
+      parameters:
+        - in: path
+          name: spec
+          schema:
+            type: string
+          required: true
+          example: 'test-dredd-template'
+        - in: header
+          name: x-api-key-app
+          schema:
+            type: string
+          required: true
+          example: '4917fd71-8394-43c9-a0be-5345088cb901'
+        - in: header
+          name: WM_SEC.AUTH_TOKEN
+          schema:
+            type: string
+          required: true
+          example: 'some-value-changed-in-hooks'
+      responses:
+        '202':
+          description: Accepted
+          schema:
+            $ref: '#/components/schemas/POST_Emails_Notifications_Response'
+components:
+  schemas:
+    POST_NotiSpot_Body:
+      type: object
+      properties:
+        type_notification:
+          example: 'email'
+        subject:
+          example: 'Test subject from Dredd'
+        to:
+          example: 'Marvin.Calderon@walmart.com'
+        walmart_users:
+          example: ['Marvin.Calderon@walmart.com']
+        text_template:
+          example: 'This is test template from Dredd'
+    PUT_NotiSpot_Body:
+      type: object
+      properties:
+        id:
+          example: '995dd88d-179f-4d9d-adf3-f3773076eb03'
+        type_notification:
+          example: 'email'
+        subject:
+          example: 'Test subject from Dredd - Edit'
+        to:
+          example: 'Marvin.Calderon@walmart.com'
+        walmart_users:
+          example: ['Marvin.Calderon@walmart.com']
+        text_template:
+          example: 'This is test template from Dredd - Edit'
+    POST_Apps_Body:
+      type: object
+      properties:
+        app_name:
+          example: 'some-test-app-name'
+        app_group:
+          example: 'some-test-app-group'
+    PUT_NotiSpec_Body:
+      type: object
+      properties:
+        name:
+          example: 'test-dredd-template'
+        notification_templates:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                example: 'email_text'
+              subject:
+                example: 'Test subject from Dredd'
+              to:
+                example: ['Marvin.Calderon@walmart.com']
+              text_template:
+                example: 'This is test template from {{location}}'
+    POST_Emails_Body:
+      type: object
+      properties:
+        async:
+          example: false
+        sender_name:
+          example: 'Dredd Test'
+        from:
+          example: 'Marvin.Calderon@walmart.com'
+        subject:
+          example: 'Test subject from Dredd'
+        to:
+          example: ['Marvin.Calderon@walmart.com']
+        text:
+          example: 'This a test from Notifications API ~ Dredd'
+    POST_Notifications_Body:
+      type: object
+      properties:
+        location:
+          example: 'Dredd'
+    GET_NotiSpot_Response:
+      type: object
+      properties:
+        success:
+          type: boolean
+        count:
+          type: number
+        notifications:
+          type: array
+    POST_PUT_NotiSpot_Response:
+      type: object
+      properties:
+        success:
+          type: boolean
+        notification:
+          type: object
+    POST_Apps_Response:
+      type: object
+      properties:
+        success:
+          type: boolean
+        api_key:
+          type: string
+    PUT_NotiSpec_Response:
+      type: object
+      properties:
+        success:
+          type: boolean
+        notification_spec:
+          type: string
+    POST_Emails_Notifications_Response:
+      type: object
+      properties:
+        success:
+          type: boolean

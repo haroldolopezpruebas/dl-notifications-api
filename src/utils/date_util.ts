@@ -1,0 +1,1 @@
+export const getDateInSeconds = (): number => Math.floor(Date.now() / 1000);

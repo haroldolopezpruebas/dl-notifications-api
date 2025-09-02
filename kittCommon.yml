@@ -1,0 +1,190 @@
+profiles:
+  - 'git://Intl-Architecture-Developer-Tools:stage-gates:master:stage-gates'
+
+build:
+  postBuild:
+    ###########################################################################################
+    #
+    #   Below concord will do Validation against recent sonarqube checks happening on develop/docker stage.
+    #    Custom options:
+    #      projectKey: string provided in sonar.properties file.
+    #      mode: Passive/Active
+    #            Active: Fail and halt deployment is pass percentage is less than mentioned threshold (also custom option)
+    #            Passive: Continue deployment thought pass percentage is less than threshold
+    #      call: flow name - flow to be triggered from looper.yml
+    #      threshHold: numeric value eg. 80 - Expected code coverage percentage.
+    #
+    #   ########################################################################################
+    - concord:
+        name: SonarQube Validator
+        enabled: true
+        arguments:
+          config:
+            sonarCheck:
+              projectKey: 'dl-notifications-api'
+              threshold: 80
+              mode: 'Passive'
+      ########################################################################################
+      #                                                                                       #
+      # Below job is to run API Linting given api-spec.yml/json file is present at root level of repo.
+      # Custom Options:
+      #   mode: Passive/Active. Active will fail and halt deployment on linting failure, passive will
+      #         continue with failure
+      ########################################################################################
+    - concord:
+        name: API Linter
+        enabled: true
+        arguments:
+          config:
+            apiLinting:
+              mode: Passive
+
+deploy:
+  stages:
+    - name: dev
+      preDeploy:
+        ###########################################################################################
+        #
+        #   Below concord will run Integration testcase. Testcases can be in same or different repo.
+        #    Custom options:
+        #      mode: Passive/Active
+        #            Active: Fail and halt deployment is pass percentage is less than mentioned threshold (also custom option)
+        #            Passive: Continue deployment thought pass percentage is less than threshold
+        #      call: flow name - flow to be triggered from looper.yml
+        #      threshHold: numeric value eg. 70 - Expected passing percentage.
+        #
+        #    Note: Testburst listeners api is used to determine test results. So tests should be onboarded to testburst listeners.
+        #          Check - https://testburst.walmart.com/scorecardNew/aboutautomationreports
+        #
+        #   ########################################################################################
+        - concord:
+            name: Integration Test
+            enabled: false
+            arguments:
+              config:
+                git:
+                  orgName: 'camts'
+                  repoName: 'gea-at-core-newman'
+                  branchName: 'main'
+                  looperFile: '.looper.yml'
+                integrationTesting:
+                  call: 'default'
+                  mode: Passive
+                  env: 'QA'
+                  threshHold: 70
+
+      postDeploy:
+        #########################################################################################
+        #
+        #   Below concord job is to run DREDD tests for given api-spec.yml/json.
+        #    Custom options:
+        #      mode: Passive/Active - Active will fail and halt deployment on contract tests failure,
+        #                               passive will continue with failure
+        #      cname: url of qa or prod.
+        #    Limit: OAS1 & OAS2 is supported by default. OAS3 is experimental
+        #
+        #
+        #    Note: dredd here is added in postBuild step for demo purpose. If this has to be checked on qa/prod,
+        #     this job should be ran on postDeploy hook
+        #   ######################################################################################
+        # - concord:
+        #     name: Dredd
+        #     enabled: true
+        #     arguments:
+        #       config:
+        #         git:
+        #           orgName: '{{$.kitt.build.commitEvent.repo.org}}'
+        #           repoName: '{{$.kitt.build.commitEvent.repo.name}}'
+        #           branchName: '{{$.kitt.build.commitEvent.currentBranch}}'
+        #           looperFile: 'contract-tests/.dredd.yml'
+        #         dreddTesting:
+        #           call: 'Dredd'
+        #           cname: http://api.notifications.dev.walmart.com
+        #           specFile: 'api-spec.yaml'
+        #           mode: Passive
+
+        ###########################################################################################
+        #
+        #   Below concord will run Funtional testcase. Testcases can be in same or different repo.
+        #    Custom options:
+        #      mode: Passive/Active
+        #            Active: Fail and halt deployment is pass percentage is less than mentioned threshold (also custom option)
+        #            Passive: Continue deployment thought pass percentage is less than threshold
+        #      call: flow name - flow to be triggered from looper.yml
+        #      threshHold: numeric value eg. 70 - Expected passing percentage.
+        #
+        #    Note: Testburst listeners api is used to determine test results. So tests should be onboarded to testburst listeners.
+        #          Check - https://testburst.walmart.com/scorecardNew/aboutautomationreports
+        #                                                                                         #
+        ###########################################################################################
+        - concord:
+            name: Functional Test
+            enabled: false
+            arguments:
+              config:
+                git:
+                  orgName: 'camts'
+                  repoName: 'gea-at-core-newman'
+                  branchName: 'main'
+                  looperFile: '.looper.yml'
+                functionalTesting:
+                  call: 'default'
+                  mode: Passive
+                  threshHold: 70
+                  env: 'QA'
+
+        ###########################################################################################
+        #
+        #   Below concord will run Performance tests(Automaton). Perf scripts can be from same or different repo.
+        #    Pre-req:
+        #           Performance Scripts should be available in same or different repo. It should run on automaton.
+        #           automaton_global_config.json is created defining flow.
+        #    Custom options:
+        #      flow: pod-profiler - Flow name defined in perf.json
+        #    Documentation: http://testing.walmart.com/performance/automatonv2/index.html
+        #
+        #   ########################################################################################
+        - concord:
+            name: Automaton
+            enabled: false
+            sync: false
+            arguments:
+              config:
+                git:
+                  orgName: '{{$.kitt.build.commitEvent.repo.org}}'
+                  repoName: '{{$.kitt.build.commitEvent.repo.name}}'
+                  branchName: '{{$.kitt.build.commitEvent.currentBranch}}'
+                  looperFile: '.looper.yml'
+                automatonConfig:
+                  flow: 'dev'
+                  user: '${initiator.username}'
+                  slaSelector: avg95thPct
+                  slaValueInMs: '500'
+
+      ###########################################################################################
+      #
+      #   Below concord will run reliability registry validation
+      #    Pre-req:
+      #           The service must be approved on the site https://reliability-registry.walmart.com/
+      #    Custom options:
+      #      serviceName: name defined in reliability registry
+      #    Documentation: https://confluence.walmart.com/display/MXGECMEX/Reliability+Registry
+      #
+      #   ########################################################################################
+      # - concord:
+      #     name: RR Validation
+      #     action: start
+      #     org: International-Developer-Tools
+      #     project: Continuous_Integration
+      #     repo: Reliability_Registry
+      #     entryPoint: default
+      #     sync: true
+      #     arguments:
+      #       config:
+      #         slack:
+      #           channel: '{{$.kitt.notify.slack.channelName}}'
+      #           threadTs: "{{$.kitt.notify.slack.threadTS}}"
+      #         rrConfig:
+      #           serviceName: 'dl-store'
+      #           tenantName: 'Central-America-CAM'
+      #           mode: 'Passive'

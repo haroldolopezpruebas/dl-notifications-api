@@ -1,0 +1,68 @@
+{
+    "project_name": "dl-notifications-api",
+    "slack": "qa-dataplatform",
+    "email": [
+        "Edward.Gomez@walmart.com",
+        "vn0n6b5@email.wal-mart.com",
+        "vn0tb9x@email.wal-mart.com",
+        "vn0ul2k@email.wal-mart.com"
+    ],
+    "variables": {
+        "scmurl": "https://gecgithub01.walmart.com/camts/dl-notifications-api.git",
+        "giturl": "https://gecgithub01.walmart.com/camts/dl-notifications-api.git"
+    },
+    "flows": {
+        "dev": {
+            "appurl": "https://api.notifications.dev.walmart.com/",
+            "duration": "3",
+            "vu": "30",
+            "dc_load_distribution": {
+                "scus-perf-a1": 100
+            },
+            "config": "/perf/perf-dev.json"
+        },
+        "qa": {
+            "appurl": "https://api.notifications.qa.walmart.com/",
+            "duration": "3",
+            "vu": "30",
+            "dc_load_distribution": {
+                "scus-perf-a1": 100
+            },
+            "config": "/perf/perf-qa.json"
+        },
+        "pod-profiler-dev": {
+            "agent": "jmeter",
+            "type": "pod-profiler",
+            "sla": "30",
+            "sla_selector": "avg95thPct",
+            "daily_peak": "1000",
+            "holiday_peak": "1000",
+            "artifact": "dl-notifications-api",
+            "version": "0.0.4",
+            "namespace": "camnotifications",
+            "cluster_id": "scus-dev-a2",
+            "appurl": "https://api.notifications.dev.walmart.com/",
+            "dc_load_distribution": {
+                "scus-dev-aperf1": 100
+            },
+            "config": "/perf/perf-dev.json"
+        },
+        "pod-profiler-qa": {
+            "agent": "jmeter",
+            "type": "pod-profiler",
+            "sla": "30",
+            "sla_selector": "avg95thPct",
+            "daily_peak": "1000",
+            "holiday_peak": "1000",
+            "artifact": "dl-notifications-api",
+            "version": "0.0.4",
+            "namespace": "camnotifications",
+            "cluster_id": "scus-stage-a5",
+            "appurl": "https://api.notifications.qa.walmart.com/",
+            "dc_load_distribution": {
+                "scus-dev-aperf1": 100
+            },
+            "config": "/perf/perf-qa.json"
+        }
+    }
+}

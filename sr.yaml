@@ -1,0 +1,323 @@
+schemaVersion: 1.0.0
+notify:
+  slack:
+    channelName: qa-dataplatform
+applications:
+- key: DL-NOTIFICATIONS
+  name: dl-notifications
+  description: dl-notifications
+  organization: CAMISD
+  teamRostersProductId: 1809
+  customerJourney:
+  - WALMART
+  companyCatalog: true
+  businessCriticality: CRITICAL
+  tags:
+  - COREDEV
+  members:
+  - cam\a0p0ijs
+  - cam\vn51w88
+  environments:
+  - name: dev
+    description: dev_items
+    type: DEVELOPMENT
+    serviceType: REST
+    externalCatalog: false
+    externalSubscriptionLessAccess: false
+    expoEnabled: false
+    useNodes: true
+    wcnpProximity: false
+    consumers:
+    - applicationKey: DL-NOTIFICATIONS
+      environment: dev
+      soaEnabled: false
+    - applicationKey: DL-CDP-FRONTEND
+      environment: dev
+      
+    consumerIdInfos:
+    - consumerId: a69ccbeb-86c3-4fb9-bad7-a7b28fffe7a4
+      publicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAweag4geNl7mNrqWHBPYIhiOS1YPLAjOgp1izBQsuq52U1/JmAyXj57pCeC+b1M9OxaW1Kv1h/BKMVac0wZ/Q2/u+knMYHx6zXPHwJIG0fowKJZXuis7Q8e1zoo5D8gvfVrA9eP2ltyKeCxi+egQS9Fv7phpFBsxwr8t3TJrBAJUK+LVnjwQ5GiU3BRo2r9QInReOtMnHxXZ3crOu3x5S/Wrsd0LfREZW3jL+Ye1CTvookYdOdpLbepOcqsOUhi6nt7UVTMsuKNvNllj+1HSMizSPu2yuyichFIfnL8MeKE3CUu1OPR7x+pNYl1bEYWV4ldXqEqTIfbBhYupPR9M86wIDAQAB
+    policies:
+    - name: ApplicationAuthentication
+      documentOverride:
+        type: SECURITY
+        order: 1
+        flow: REQUEST
+        context: SERVICE
+        policyRules:
+        - id: validate_auth_signature
+          conditions:
+          - leftTerm: HEADERS['WM_SEC.AUTH_SIGNATURE']
+            op: '!='
+            rightTerm: "null"
+          actions:
+          - type: VALIDATE_SIGNATURE
+            value: "true"
+            isElse: false
+    - name: AuthenticateAPIRequestToESB
+      documentOverride:
+        type: SECURITY
+        order: 1
+        flow: REQUEST
+        context: SERVICE
+        policyRules:
+        - id: validate_auth_token
+          conditions:
+          - leftTerm: HEADERS['WM_SEC.AUTH_TOKEN']
+            op: '!='
+            rightTerm: "null"
+          actions:
+          - type: VALIDATE_USER
+            value: "true"
+            isElse: false
+    - name: DenyUnsubscribedConsumerRequest
+      documentOverride:
+        type: SLA
+        order: 1
+        flow: REQUEST
+        context: SERVICE
+        policyRules:
+        - id: deny_all
+          conditions:
+          - leftTerm: HEADERS['WM_SEC.AUTH_SIGNATURE']
+            op: ==
+            rightTerm: "null"
+          - leftTerm: HEADERS['WM_SEC.AUTH_TOKEN']
+            op: ==
+            rightTerm: "null"
+          actions:
+          - type: DENY
+            isElse: false
+    nodes:
+    - hostname: api.notifications.dev.walmart.com
+      protocol: http
+      port: 80
+      type: GLB
+      priority: 1000
+    - hostname: 127.0.0.1
+      protocol: http
+      port: 5000
+      type: NODE
+      priority: 1000
+    serviceMeshConfig:
+      deploymentType: WCNP
+      defaultIngressConfig:
+        iamServer: QA
+      ingressListeners:
+      - protocol: HTTP
+        captureMode: INTERCEPT
+        applicationHost: 127.0.0.1
+        applicationPort: 5000
+        enablePolicyEngine: true
+        passthroughURIs:
+        - uri: "/.*"
+          methods:
+          - OPTIONS
+        - uri: "^/health$"
+          methods:
+          - GET
+          enforcePolicies: true
+  - name: stage
+    description: stage_items
+    type: STAGING
+    serviceType: REST
+    externalCatalog: false
+    externalSubscriptionLessAccess: false
+    expoEnabled: false
+    useNodes: true
+    wcnpProximity: false
+    consumers:
+    - applicationKey: DL-NOTIFICATIONS
+      environment: stage
+      soaEnabled: false
+    - applicationKey: DL-CDP-FRONTEND
+      environment: stage
+    
+    consumerIdInfos:
+    - consumerId: 89cfeb91-4f21-4a7b-aeab-1647d46f8430
+      publicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAviiFdFbFNadJDGnwfWA5zdBmdOJpwXejUMBejzXA9gO4RIfSk2m34cyIJSeV68b8mNGBbkebgWQrji4Ilcr9yy1yphCQA8Mov+dLalLyJpmWmP/OdhWW61vHOmqvwMKqdws8M45YVtvFGYOAsfHwTz7AVuMljkj4OFCbzUu/gdMxWnMpuXgrWwUkhUGP3MfpLPdFPqkGUBJ1gPvQrAP3i9rVmrQmiFji6c/7dMMY5b8wwYlffDinyU3cfujf6nih9JmI+r55kyL6XdJcyQLxwNkpkqij50betDUwgi1bmNRUrsVLkBSS9ayqi4bTdUINuawNc60ZIhOLbwndbcYZkQIDAQAB
+    policies:
+    - name: AuthenticateAPIRequestToESB
+      documentOverride:
+        type: SECURITY
+        order: 1
+        flow: REQUEST
+        context: SERVICE
+        policyRules:
+          - id: validate_auth_token
+            conditions:
+              - leftTerm: HEADERS['WM_SEC.AUTH_TOKEN']
+                op: "!="
+                rightTerm: "null"
+            actions:
+              - type: VALIDATE_USER
+                value: true 
+                isElse: false
+    - name: DenyUnsubscribedConsumerRequest
+      documentOverride:
+        type: SLA
+        order: 1
+        flow: REQUEST
+        context: SERVICE
+        policyRules:
+        - id: deny_all
+          conditions:
+          - leftTerm: HEADERS['WM_SEC.AUTH_TOKEN']
+            op: ==
+            rightTerm: "null"
+          - leftTerm: HEADERS['WM_SEC.AUTH_SIGNATURE']
+            op: ==
+            rightTerm: "null"  
+          actions:
+          - type: DENY
+            isElse: false            
+    - name: ApplicationAuthentication
+      documentOverride:
+        type: SECURITY
+        order: 1
+        flow: REQUEST
+        context: SERVICE
+        policyRules:
+        - id: validate_auth_signature
+          conditions:
+          - leftTerm: HEADERS['WM_SEC.AUTH_SIGNATURE']
+            op: '!='
+            rightTerm: "null"
+          actions:
+          - type: VALIDATE_SIGNATURE
+            value: "true"
+            isElse: false  
+    nodes:
+    - hostname: api.notifications.qa.walmart.com
+      protocol: http
+      port: 80
+      type: GLB
+      priority: 1000
+    - hostname: 127.0.0.1
+      protocol: http
+      port: 5000
+      type: NODE
+      priority: 1000        
+    serviceMeshConfig:
+      deploymentType: WCNP
+      defaultIngressConfig:
+        iamServer: QA
+      ingressListeners:
+      - protocol: HTTP
+        captureMode: INTERCEPT
+        applicationHost: 127.0.0.1
+        applicationPort: 5000
+        enablePolicyEngine: true
+        passthroughURIs:
+        - uri: "/.*"
+          methods:
+          - OPTIONS
+        - uri: "^/health$"
+          methods:
+          - GET
+          enforcePolicies: true
+  - name: prod
+    description: prod_items
+    type: PRODUCTION
+    serviceType: REST
+    externalCatalog: false
+    externalSubscriptionLessAccess: false
+    expoEnabled: false
+    useNodes: true
+    wcnpProximity: false
+    consumers:
+    - applicationKey: DL-NOTIFICATIONS
+      environment: prod
+      soaEnabled: false
+    - applicationKey: DL-CDP-FRONTEND
+      environment: prod
+    
+    consumerIdInfos:
+    - consumerId: a5605d64-746e-4d97-9770-a9772f8dc1e1
+      publicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA18E8U844u6ALmIDN0Uoe0cUOHNfIarvnHuuVJA09VbIIqME/yijWSpJcumPdDM9/3XrDMcvB7fjyRrro2t7DbomhA+bjzMvGgK5DwyihV1hgTfdKDK9sgnGKdbU9NOE257xXrtr64+S/ib4QomSvm2HZqE3guyYetd/M+VkoQEyySIxWw2uPw2OLo2/F5YqbXDZwZ7FPjvnNAxzTw2v6XkdJGKL2hPV5O5ypx+WYNp0qP0lAYFtG24Cpdvw3uEqsiSp41CNEK2TQJm2Krp+hZwcNYLZ9yJZogJv+7B/Kxoe3H/L7RBeedwzMxW6Oq0TA2QdNoJVc4s/GFPbmEFvuowIDAQAB
+    policies:
+    - name: AuthenticateAPIRequestToESB
+      documentOverride:
+        type: SECURITY
+        order: 1
+        flow: REQUEST
+        context: SERVICE
+        policyRules:
+          - id: validate_auth_token
+            conditions:
+              - leftTerm: HEADERS['WM_SEC.AUTH_TOKEN']
+                op: "!="
+                rightTerm: "null"
+            actions:
+              - type: VALIDATE_USER
+                value: true 
+                isElse: false
+    - name: DenyUnsubscribedConsumerRequest
+      documentOverride:
+        type: SLA
+        order: 1
+        flow: REQUEST
+        context: SERVICE
+        policyRules:
+        - id: deny_all
+          conditions:
+          - leftTerm: HEADERS['WM_SEC.AUTH_TOKEN']
+            op: ==
+            rightTerm: "null"
+          - leftTerm: HEADERS['WM_SEC.AUTH_SIGNATURE']
+            op: ==
+            rightTerm: "null"  
+          actions:
+          - type: DENY
+            isElse: false            
+    - name: ApplicationAuthentication
+      documentOverride:
+        type: SECURITY
+        order: 1
+        flow: REQUEST
+        context: SERVICE
+        policyRules:
+        - id: validate_auth_signature
+          conditions:
+          - leftTerm: HEADERS['WM_SEC.AUTH_SIGNATURE']
+            op: '!='
+            rightTerm: "null"
+          actions:
+          - type: VALIDATE_SIGNATURE
+            value: "true"
+            isElse: false  
+    nodes:
+    - hostname: api.notifications.walmart.com
+      protocol: http
+      port: 80
+      type: GLB
+      priority: 1000
+    - hostname: 127.0.0.1
+      protocol: http
+      port: 5000
+      type: NODE
+      priority: 1000                    
+    serviceMeshConfig:
+      deploymentType: WCNP
+      defaultIngressConfig:
+        iamServer: PROD
+      ingressListeners:
+      - protocol: HTTP
+        captureMode: INTERCEPT
+        applicationHost: 127.0.0.1
+        applicationPort: 5000
+        enablePolicyEngine: true
+        passthroughURIs:
+        - uri: "/.*"
+          methods:
+          - OPTIONS
+        - uri: "^/health$"
+          methods:
+          - GET   
+          enforcePolicies: true
+  communication:
+    slack:
+    - channel: qa-dataplatform
+    email:
+    - address: johana.lesmes@walmart.com
+    - address: alejandro.piedra0@walmart.com

@@ -1,0 +1,64 @@
+{
+  "environment": "development",
+  "port": 5000,
+  "apps_repository": {
+    "endpoint": "https://camcustomerdb-prod-azure-cosmosdb.documents.azure.com:443",
+    "key": "/etc/secrets/dl/dev/cosmosdb_key.txt",
+    "database": "CAM_Notifications",
+    "collection": "Apps_Dev",
+    "collection_notification": "Spot_Notifications_Dev"
+  },
+  "mailer": {
+    "smtp": {
+      "host": "smtp-gw1.wal-mart.com",
+      "port": 25
+    },
+    "sender": {
+      "name": "CAM CDP Notification Service - dev",
+      "email": "notifications.cdp@email.wal-mart.com"
+    }
+  },
+  "elasticsearch": {
+    "nodes": [
+      "http://es-data-886850094-1-952735138.stg-az-southcentralus.roadmap-strategy-management-stg.ms-df-es.prod.us.walmart.net:9200",
+      "http://es-data-886850094-2-952735141.stg-az-southcentralus.roadmap-strategy-management-stg.ms-df-es.prod.us.walmart.net:9200",
+      "http://es-data-886850094-3-952735144.stg-az-southcentralus.roadmap-strategy-management-stg.ms-df-es.prod.us.walmart.net:9200"
+    ]
+  },
+  "database_azure": {
+    "host": "cdp-bdi-sql-stg-cam-nonprod-5f21fd3d.database.windows.net",
+    "user": "/etc/secrets/dl/dev/azure_user.txt",
+    "code": "/etc/secrets/dl/dev/azure_password.txt",
+    "db": "cdp-bdi-sql-stg-cam"
+  },
+  "iam_config": {
+    "headers": {
+      "WM_SVC.NAME": "platform-iam-server",
+      "WM_IFX.TRANSACTION_PROTOCOL": "https",
+      "WM_SVC.ENV": "qa",
+      "WM_SVC.VERSION": "1.0.0",
+      "Content-Type": "application/json"
+    },
+    "consumer_id": "/etc/secrets/dl/dev/consumer_id.txt",
+    "base_url": "qa.iam.platform.prod.walmart.com",
+    "cert": "/etc/secrets/dl/dev/iam_cert.pem"
+  },
+  "api_key": "/etc/secrets/dl/dev/api_key.txt",
+  "argos_api_key": "/etc/secrets/dl/dev/argos_api_key.txt",
+  "mem_cache": "/etc/secrets/dl/dev/mem_cache.txt",
+  "appmetrics_config": {
+    "application_name": "node-notifications-api",
+    "ml_notification_type": "metriclogger",
+    "ml_api_id": "b35d07e2-a159-4241-94f2-dceadb46d4ec",
+    "ml_environment": "DEV"
+  },
+  "splunk": {
+    "splunk_index": "wcnp_camnotifications",
+    "mls_cluster": "wcnp",
+    "mls_index": "wcnp_camnotifications",
+    "namespace": "camnotifications"
+  },
+  "argos_api": {
+    "base_url": "https://authargos.dev.walmart.com/v1/"
+  }
+}

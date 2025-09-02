@@ -1,0 +1,54 @@
+{
+	"openapi": "3.0.0",
+	"info": {
+		"version": "1.0.0",
+		"title": "WALMART API CORE NODE JS",
+		"description": "THIS IS AN API CORE in NodeJs using TypeScript",
+		"license": {
+			"name": "MIT",
+			"url": "https://opensource.org/licenses/MIT"
+		}
+	},
+	"servers": [
+		{
+			"url": "/v1/",
+			"description": "Local Dev"
+		}
+	],
+	"tags": [
+		{
+			"name": "Health",
+			"description": "API for health in the system"
+		}
+	],
+	"consumes": ["application/json"],
+	"produces": ["application/json"],
+	"paths": {
+		"/health": {
+			"get": {
+				"tags": [
+                    "Health"
+                ],
+                "summary": "Get Health system",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Health"
+                        }
+                    }
+                }
+			}
+		}
+	},
+	"definitions": {
+		"Health": {
+			 "type": "object",
+			 "properties": {
+                "serverUP": {"type": "boolean"},
+				"port": {"type":"number"}
+                
+            }
+		}
+	}
+}

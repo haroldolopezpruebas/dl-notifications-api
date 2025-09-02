@@ -1,0 +1,74 @@
+{
+    "projectName": "dl-notifications-api",
+    "request": [
+        {
+            "transactionName": "NOTIFICATIONS-QA",
+            "rampUp": {
+                "totalVU": 30,
+                "rampupvu": 30,
+                "rampduration": 1,
+                "holdrampup": 1,
+                "duration": 1
+            },
+            "api": [
+                {
+                    "name": "Send a notification",
+                    "method": "POST",
+                    "url": "https://api.notifications.qa.walmart.com/v1/notifications/${template}",
+                    "bodyFile": "perf/data/bodyTemplate.json",
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-api-key": "${whoami}"
+                    },
+                    "datafiles": [
+                        {
+                            "name": "perf/data/whoami-qa.csv",
+                            "variables": "whoami,template"
+                        }
+                    ],
+                    "validate": [
+                        {
+                            "validation_type": "response_code",
+                            "condition": "equals",
+                            "text": "202",
+                            "scope": "all"
+                        }
+                    ]
+                },
+                {
+                    "name": "Send a email",
+                    "method": "POST",
+                    "url": "https://api.notifications.qa.walmart.com/v1/emails",
+                    "bodyFile": "perf/data/email.json",
+                    "headers": {
+                        "content-type": "application/json"
+                    },
+                    "validate": [
+                        {
+                            "validation_type": "response_code",
+                            "condition": "equals",
+                            "text": "202",
+                            "scope": "all"
+                        }
+                    ]
+                },
+                {
+                    "name": "Check health",
+                    "method": "GET",
+                    "url": "https://api.notifications.qa.walmart.com/v1/health",
+                    "headers": {
+                        "content-type": "application/json"
+                    },
+                    "validate": [
+                        {
+                            "validation_type": "response_code",
+                            "condition": "equals",
+                            "text": "200",
+                            "scope": "all"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

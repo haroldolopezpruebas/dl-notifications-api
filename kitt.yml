@@ -1,0 +1,153 @@
+setup:
+  releaseRefs: ['develop', 'stage', 'main']
+  featureFlagMap:
+    validatePreProdStageExists: false
+    isGoldenSignalGateEnabled: true
+owner:
+  group: 'CAM TECH DATA PLATFORM'
+notify:
+  slack:
+    channelName: 'qa-dataplatform'
+
+build:
+  docker:
+    app:
+      dockerFile: Dockerfile
+      buildArgs:
+        cpd: ${concordProcessId}
+        BUILD_URL: ${BUILD_URL}
+        LOOPERID: ${LOOPER_RUN_ID}
+        nodeVersion: 22.15.0
+        buildDir: target
+        scannerVersion: 0.0.26
+        sonarOpts: '-Dproject.settings=sonar-project.properties -Dsonar.projectVersion={{ $.kitt.build.version }}'
+        sonarBranchNameArg: '-Dsonar.branch.name={{$.kitt.build.commitEvent.currentBranch}}'
+
+profiles:
+  - node
+  - git://camts:dl-notifications-api:main:kittCommon
+
+deploy:
+  gslb:
+    clusterProfiles:
+      dev:
+        cname: api.notifications.dev.walmart.com
+      stage:
+        cname: api.notifications.stg.walmart.com
+      prod:
+        cname: api.notifications.walmart.com
+  releaseType:
+    deployTimeout: 900
+    rollbackOnError: true
+  tenantSite: CAM
+  namespace: camnotifications
+  helm:
+    values:
+      global:
+        metrics:
+          enabled: true
+          goldenSignalsAggregation: true
+          remoteWriteSampleLimit: 10
+          whitelistenabled: true
+          endpoints:
+            - targetPort: 8080
+              path: "/metrics"
+          whitelist:
+            - processTime_seconds_sum:rate2m
+            - processTime_seconds_count:rate2m
+            - c4XX_total:rate2m
+            - c5XX_total:rate2m
+            - processTime_seconds_min:min
+            - processTime_seconds_max:max
+            - processTime_seconds:avg
+      secrets:
+        file_refresh: true
+        akeyless: true
+        config:
+          path: /etc/secrets/dl/{{$.kittExec.currentStage.name}}
+          akeyless:
+            path: /Prod/WCNP/homeoffice/CAM TECH DATA PLATFORM
+        files:
+          - destination: cosmosdb_key.txt
+            content: utils/{{$.kittExec.currentStage.name}}/cosmosdb_key
+          - destination: consumer_id.txt
+            content: utils/{{$.kittExec.currentStage.name}}/consumer_id
+          - destination: api_key.txt
+            content: utils/{{$.kittExec.currentStage.name}}/api_key
+          - destination: mem_cache.txt
+            content: utils/{{$.kittExec.currentStage.name}}/mem_cache
+          - destination: azure_user.txt
+            content: utils/{{$.kittExec.currentStage.name}}/azure_user
+          - destination: azure_password.txt
+            content: utils/{{$.kittExec.currentStage.name}}/azure_password
+          - destination: iam_cert.pem
+            content: utils/{{$.kittExec.currentStage.name}}/iam_cert
+      min:
+        cpu: 773m
+        memory: 205M
+      max:
+        cpu: 1
+        memory: 512M
+      readinessProbe:
+        path: '/v1/health'
+      livenessProbe:
+        path: '/v1/health'
+      networking:
+        pathPrefix: /
+        externalPort: '8080'
+        internalPort: '5000'
+  stages:
+    - name: dev
+      refs: ['develop']
+      target:
+        - cluster_id: [eus2-dev-a2]
+      helm:
+        values:
+          env:
+            NODE_ENV: 'development'
+          metadata:
+            labels:
+              strati.appkey: DL-NOTIFICATIONS
+              strati.env: dev
+              wm.app: DL-NOTIFICATIONS
+              wm.env: dev
+            annotations:
+              sidecar.istio.io/inject: 'true'
+              traffic.sidecar.istio.io/excludeOutboundPorts: 8080, 8300              
+    - name: stage
+      refs: ['stage']
+      target:
+        - cluster_id: [scus-stage-a5]
+      helm:
+        values:
+          env:
+            NODE_ENV: 'stage'
+          metadata:
+            labels:
+              strati.appkey: DL-NOTIFICATIONS
+              strati.env: stage
+              wm.app: DL-NOTIFICATIONS
+              wm.env: stage
+            annotations:
+              sidecar.istio.io/inject: 'true'
+              traffic.sidecar.istio.io/excludeOutboundPorts: 8080, 8300              
+    - name: prod
+      target:
+        - cluster_id: [eus2-prod-a9]
+      helm:
+        values:
+          env:
+            NODE_ENV: 'prod'
+          metadata:
+            labels:
+              strati.appkey: DL-NOTIFICATIONS
+              strati.env: prod
+              wm.app: DL-NOTIFICATIONS
+              wm.env: prod
+            annotations:
+              sidecar.istio.io/inject: 'true'
+              traffic.sidecar.istio.io/excludeOutboundPorts: 8080, 8300              
+          scaling:
+            cpuPercent: 60
+            min: 3
+            max: 5

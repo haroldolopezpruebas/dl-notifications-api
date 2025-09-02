@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testExecutions version="1">
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\repositories\spot_notifications.test.ts">
+    <testCase name="Spot Repository Testing Should test createNotification function ~ With valid response" duration="20"/>
+    <testCase name="Spot Repository Testing Should test createNotification function ~ With an error response" duration="0"/>
+    <testCase name="Spot Repository Testing Should test updateNotification function ~ With valid response" duration="1"/>
+    <testCase name="Spot Repository Testing Should test updateNotification function ~ With an error response" duration="1"/>
+    <testCase name="Spot Repository Testing Should test updateNotification function ~ With an error response when notification id is invalid" duration="1"/>
+    <testCase name="Spot Repository Testing Should test getNotification function ~ With valid response" duration="1"/>
+    <testCase name="Spot Repository Testing Should test getNotification function ~ With an error response" duration="0"/>
+    <testCase name="Spot Repository Testing Should test get_notification_by_user function ~ With valid response" duration="2"/>
+    <testCase name="Spot Repository Testing Should test get_notification_by_user function ~ With an error response" duration="1"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\services\splunk.service.test.ts">
+    <testCase name="SplunkService createLog should create a log with correct data" duration="8"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\repositories\apps.repositories.test.ts">
+    <testCase name="Apps repository Should create an instance of AppRepository" duration="21"/>
+    <testCase name="Apps repository Should create an app" duration="3"/>
+    <testCase name="Apps repository Should create an app and fail" duration="3"/>
+    <testCase name="Apps repository Should update an app" duration="2"/>
+    <testCase name="Apps repository Should update an app and fail" duration="1"/>
+    <testCase name="Apps repository Should get an app" duration="8"/>
+    <testCase name="Apps repository Should get an app and fail" duration="1"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\middlewares\validators\notification_specs\put.test.ts">
+    <testCase name="Middlwares/Validators/Notification_Specs ~ Put Validator Testing Should validate parameters via body ~ type=email_text ~ With valid values" duration="1518"/>
+    <testCase name="Middlwares/Validators/Notification_Specs ~ Put Validator Testing Should validate parameters via body ~ type=email_text ~ With missing values in notification_templates" duration="32"/>
+    <testCase name="Middlwares/Validators/Notification_Specs ~ Put Validator Testing Should validate parameters via body ~ type=email_html ~ With valid values" duration="16"/>
+    <testCase name="Middlwares/Validators/Notification_Specs ~ Put Validator Testing Should validate parameters via body ~ type=email_html ~ With missing values in notification_templates" duration="18"/>
+    <testCase name="Middlwares/Validators/Notification_Specs ~ Put Validator Testing Should validate parameters via body ~ type=indexed ~ With valid values" duration="18"/>
+    <testCase name="Middlwares/Validators/Notification_Specs ~ Put Validator Testing Should validate parameters via body ~ type=indexed ~ With missing values in notification_templates" duration="13"/>
+    <testCase name="Middlwares/Validators/Notification_Specs ~ Put Validator Testing Should validate parameters via body ~ type=spot ~ With valid values" duration="10"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\error.test.ts">
+    <testCase name="Error Class Testing Should create an error class" duration="2"/>
+    <testCase name="Error Class Testing Should create a NotFound error class" duration="1"/>
+    <testCase name="Error Class Testing Should create a UnauthenticatedError error class" duration="1"/>
+    <testCase name="Error Class Testing Should set error data to response" duration="25"/>
+    <testCase name="Error Class Testing Should set error data to response ~ Sending empty custom error" duration="1"/>
+    <testCase name="Error Class Testing Should set error data to response with errors array" duration="0"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\utils\use_params.test.ts">
+    <testCase name="Utils ~ Use Params Testing Should return an array as a response ~ Providing one value as filter and other headers" duration="92"/>
+    <testCase name="Utils ~ Use Params Testing Should return an array as a response ~ Providing multiple values as filters and without some headers" duration="8"/>
+    <testCase name="Utils ~ Use Params Testing Should return an array as a response ~ Without all headers" duration="1"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\utils\use_pagination.test.ts">
+    <testCase name="Utils ~ Use Pagination Testing Should return an array as a response ~ Pagination disabled" duration="2"/>
+    <testCase name="Utils ~ Use Pagination Testing Should return an array as a response ~ Pagination undefined" duration="1"/>
+    <testCase name="Utils ~ Use Pagination Testing Should return an array as a response ~ Pagination enabled ~ Without providing a continuation token" duration="2"/>
+    <testCase name="Utils ~ Use Pagination Testing Should return an array as a response ~ Pagination enabled ~ Providing a continuation token" duration="7"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\services\argos.service.test.ts">
+    <testCase name="Argos Service Tests Should make a GET request with the correct headers and return the response data" duration="11"/>
+    <testCase name="Argos Service Tests should throw an error if there is an exception" duration="23"/>
+    <testCase name="Argos Service Tests Should make a POST request with the correct headers and return the response data" duration="4"/>
+    <testCase name="Argos Service Tests should throw an error if there is an exception in postAuditLog function" duration="2"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\middlewares\validators\validator.test.ts">
+    <testCase name="Middlwares/Validators ~ Validator Testing Should test validationsHandler function returning value from next() function" duration="2"/>
+    <testCase name="Middlwares/Validators ~ Validator Testing Should test validationsHandler function adding error values to response" duration="1"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\services\elasticsearch.service.test.ts">
+    <testCase name="Elasticsearch service Should create a new document" duration="5"/>
+    <testCase name="Elasticsearch service Should test indexExists function ~ Getting false as a response" duration="2"/>
+    <testCase name="Elasticsearch service Should test indexExists function ~ Getting true as a response" duration="1"/>
+    <testCase name="Elasticsearch service Should test indexExists function ~ Getting an error as a response" duration="1"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\middlewares\auth\api_key.test.ts">
+    <testCase name="Middlwares/Auth ~ Api Key Validator Testing Should validate api key value via header ~ With valid value" duration="12"/>
+    <testCase name="Middlwares/Auth ~ Api Key Validator Testing Should validate api key value via header ~ Without sending it" duration="60"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\services\mailer.service.test.ts">
+    <testCase name="Mailer service Should call the mailer to send an email" duration="2"/>
+    <testCase name="Mailer service Should call the mailer to send an email ~ Sending html parameter" duration="1"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\middlewares\validators\email\post.test.ts">
+    <testCase name="Middlwares/Validators/Email ~ Post Validator Testing Should validate parameters via body ~ With valid values" duration="126"/>
+    <testCase name="Middlwares/Validators/Email ~ Post Validator Testing Should validate parameters via body ~ With async attribute missing" duration="34"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\utils\readfile.test.ts">
+    <testCase name="Utils ~ Read File Testing Should test the catch part of read_file" duration="2"/>
+    <testCase name="Utils ~ Read File Testing Should return the data from read file" duration="0"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\controllers\health.test.ts">
+    <testCase name="Health Controller Testing Should test /v1/health endpoint with status 200" duration="23"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\controllers\email.test.ts">
+    <testCase name="Email Controller Testing Should test /v1/emails endpoint with status 200" duration="292"/>
+    <testCase name="Email Controller Testing Should test /v1/emails endpoint with status 202" duration="16"/>
+    <testCase name="Email Controller Testing Should test /v1/emails endpoint with status 500" duration="63"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\controllers\notification_specs.controller.test.ts">
+    <testCase name="Notification Specs Controller Testing Should test PUT /v1/notification_specs endpoint with status 401" duration="272"/>
+    <testCase name="Notification Specs Controller Testing Should test PUT /v1/notification_specs endpoint with status 201" duration="53"/>
+    <testCase name="Notification Specs Controller Testing Should test PUT /v1/notification_specs endpoint with status 404 ~ Sending notification_spec=indexed not exists" duration="34"/>
+    <testCase name="Notification Specs Controller Testing Should test PUT /v1/notification_specs endpoint with status 201 ~ Sending notification_spec=indexed exists" duration="67"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\controllers\notification_spot.test.ts">
+    <testCase name="Notification Spot Controller Testing Should test GET /v1/notifications_spot/{user} endpoint with status 200" duration="108"/>
+    <testCase name="Notification Spot Controller Testing Should test GET /v1/notifications_spot/{user} endpoint with status 500" duration="48"/>
+    <testCase name="Notification Spot Controller Testing Should test PUT /v1/notifications_spot endpoint with status 201" duration="142"/>
+    <testCase name="Notification Spot Controller Testing Should test PUT /v1/notifications_spot endpoint with status 500" duration="12"/>
+    <testCase name="Notification Spot Controller Testing Should test POST /v1/notifications_spot endpoint with status 201" duration="49"/>
+    <testCase name="Notification Spot Controller Testing Should test POST /v1/notifications_spot endpoint with status 500" duration="18"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\controllers\apps.controller.test.ts">
+    <testCase name="Apps controller should test GET get success" duration="102"/>
+    <testCase name="Apps controller should test GET get error" duration="42"/>
+    <testCase name="Apps controller should test GET by Id success" duration="103"/>
+    <testCase name="Apps controller should test GET by Id get error" duration="56"/>
+    <testCase name="Apps controller should register a new app" duration="160"/>
+    <testCase name="Apps controller should test POST a new app Throwing error 500 from createApp" duration="39"/>
+    <testCase name="Apps controller should test PATCH by Id success" duration="13"/>
+    <testCase name="Apps controller should test PATCH by Id get error" duration="21"/>
+    <testCase name="Apps controller should test PATCH by Id success" duration="95"/>
+    <testCase name="Apps controller should test PATCH by Id get error" duration="79"/>
+  </file>
+  <file path="C:\Users\vn53xhn\Documents\Github\dl-notifications-api\__tests__\controllers\notifications.controller.test.ts">
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 401 ~ With undefined app for x-api-key-app" duration="259"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 404 ~ With notificationTemplates &lt; 1" duration="57"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an email text template" duration="69"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an email text template ~ Sending cc as undefined" duration="23"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an email html template" duration="65"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an email text template ~ Sending cc as undefined" duration="44"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an indexed template" duration="14"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an spot template ~ With type_notification=spot" duration="108"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an spot template ~ With type_notification=spot ~ Testing catch block" duration="87"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an spot template ~ With type_notification=email" duration="70"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an spot template ~ With type_notification=both" duration="86"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an splunk template" duration="87"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 202 ~ Sending an argos template" duration="34"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 400 ~ Sending an argos template with empty recipients" duration="53"/>
+    <testCase name="Notifications Controller Testing Should test /v1/notifications/{notification_spec} endpoint with status 401 ~ Sending an undefined app" duration="11"/>
+  </file>
+</testExecutions>

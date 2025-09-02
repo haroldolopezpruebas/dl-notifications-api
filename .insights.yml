@@ -1,0 +1,7 @@
+team:
+- id: 4512
+product:
+- {}
+cloud:
+- autoRestart: false
+ignoreNotify: false
